@@ -1,0 +1,125 @@
+#!name=开屏广告合集
+#!desc=仅保留开屏/启动广告相关条目，按 App 标注。来源见同目录说明.md；添加后请禁用原去广告插件避免重复，MITM 需开启并信任证书。
+#!author=Muse整理
+#!tag=去广告
+
+[Rule]
+# ===== 微博（来源：fmz200 WeiBo，kelee 源站无法下载时替代）=====
+DOMAIN-SUFFIX, biz.weibo.com, REJECT
+DOMAIN, bootpreload.uve.weibo.com, REJECT
+
+# ===== 盒马（来源插件：Freshippo，防 QUIC 绕过 MITM 的配套规则）=====
+AND,((DOMAIN,acs-m.freshippo.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,acs-m.freshippo.com),(PROTOCOL,QUIC)),REJECT
+
+# ===== 百度（来源：fmz200 Baidu，启动广告域名）=====
+DOMAIN-SUFFIX, btlaunch.baidu.com, REJECT
+
+# ===== 通用开屏广告平台（来源：广告平台拦截器 BlockAdvertisers，经 Loon MCP 读取实际规则后筛选）=====
+# 穿山甲（字节跳动开屏 SDK）
+DOMAIN-SUFFIX, pangle.io, REJECT
+DOMAIN-KEYWORD, pangolin, REJECT
+DOMAIN-KEYWORD, pglstatp, REJECT
+DOMAIN-SUFFIX, byteadverts.com, REJECT
+# 优量汇（腾讯开屏 SDK）
+DOMAIN-SUFFIX, gdt.qq.com, REJECT
+DOMAIN-SUFFIX, gdtimg.com, REJECT
+DOMAIN-SUFFIX, ugdtimg.com, REJECT
+DOMAIN, sdk.e.qq.com, REJECT
+DOMAIN, pgdt.gtimg.cn, REJECT
+# 快手广告（开屏 SDK）
+DOMAIN, open.e.kuaishou.com, REJECT
+DOMAIN, open.e.kuaishou.cn, REJECT
+DOMAIN, adtrack.e.kuaishou.com, REJECT
+DOMAIN-SUFFIX, adkwai.com, REJECT
+DOMAIN-SUFFIX, adukwai.com, REJECT
+# 百度联盟（开屏 SDK）
+DOMAIN, mobads.baidu.com, REJECT
+DOMAIN-SUFFIX, union.baidu.com, REJECT
+DOMAIN-SUFFIX, union.baidu.cn, REJECT
+# 聚合/其他开屏 SDK 平台
+DOMAIN-SUFFIX, anythinktech.com, REJECT
+DOMAIN-SUFFIX, toponad.com, REJECT
+DOMAIN-SUFFIX, toponadss.com, REJECT
+DOMAIN-SUFFIX, sigmob.cn, REJECT
+DOMAIN-SUFFIX, rayjump.com, REJECT
+DOMAIN-SUFFIX, applovin.com, REJECT
+DOMAIN-SUFFIX, unityads.unity3d.com, REJECT
+DOMAIN-SUFFIX, unityads.unitychina.cn, REJECT
+DOMAIN-SUFFIX, vungle.com, REJECT
+DOMAIN-SUFFIX, inmobi.com, REJECT
+DOMAIN-SUFFIX, supersonicads.com, REJECT
+DOMAIN-SUFFIX, tradplusad.com, REJECT
+
+[Rewrite]
+# ===== 翼支付（来源插件：BestPay）=====
+^https?:\/\/mapi-app\.bestpay\.com\.cn\/gapi\/appClient\/noEnc\/unionOpenAds - reject-200
+
+# ===== 盒马（来源插件：Freshippo，开屏脚本配套的请求头处理）=====
+^https?:\/\/acs-m\.freshippo\.com\/ header-replace Accept-Encoding gzip
+^https?:\/\/acs-m\.freshippo\.com\/ header-del available-dictionary Available-Dictionary x-zstd X-Zstd
+
+# ===== QQ音乐（来源：fmz200 QQMusic，开屏素材）=====
+request if ${url} ~= /^https?:\/\/y\.gtimg\.cn\/music\/common\/upload\/t_splash_info\//i then reject(404)
+request if ${url} ~= /^https?:\/\/.+?\/music\/common\/upload\/t_splash_info\//i then reject(404)
+
+# ===== Keep（来源：fmz200 Keep）=====
+request if ${url} ~= /^https?:\/\/kad\.gotokeep\.com\/op-engine-webapp\/v\d\/ad/i then reject(404)
+
+# ===== 微博（来源：fmz200 WeiBo）=====
+^https?:\/\/bootrealtime\.uve\.weibo\.com\/v\d\/ad\/realtime reject-dict
+^https?:\/\/bootpreload\.uve\.weibo\.com\/v\d\/ad\/preload reject-dict
+
+# ===== 知乎（来源：fmz200 Zhihu，launch 接口）=====
+request if ${url} ~= /^https:\/\/api\.zhihu\.com\/commercial_api\/(?:launch_v2|real_time_launch_v2)/i then reject_dict(200)
+
+# ===== 淘宝（来源：fmz200 Taobao）=====
+request if ${url} ~= /^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.etao\.noah\.query\/.+tao_splash/i then reject_dict(200)
+
+# ===== 拼多多（来源：fmz200 Pinduoduo）=====
+request if ${url} ~= /^https?:\/\/api\.(pinduoduo|yangkeduo)\.com\/api\/cappuccino\/splash/i then reject(404)
+
+# ===== 波点音乐（来源：fmz200 BoDianMusic，原注释标注开屏广告组，仅保留首条）=====
+request if ${url} ~= /^https?:\/\/bd-api\.kuwo\.cn\/api\/service\/finds\/module\?moduleId/i then reject_dict(200)
+
+# ===== 贝壳找房（来源：fmz200 BeiKeZhaoFang，bootpage 启动页）=====
+request if ${url} ~= /^https?:\/\/apps\.api\.ke\.com\/config\/config\/bootpage/i then reject(404)
+
+# ===== 百度（来源：fmz200 Baidu，launch 广告）=====
+request if ${url} ~= /^https?:\/\/baichuan\.baidu\.com\/rs\/adpmobile\/launch/i then reject(404)
+
+# ===== 哔哩哔哩（来源：fmz200 bilibili，splash 接口）=====
+response if ${url} ~= /^https:\/\/app\.bilibili\.com\/x\/v2\/splash\/list\?/ then response.body.mock("json", `{"code":0,"message":"OK","ttl":1,"data":{"max_time":0,"min_interval":31536000,"pull_interval":31536000,"keep_ids":[],"show":[],"list":[{}],"splash_request_id":""}}`, 200)
+response if ${url} ~= /^https:\/\/app\.bilibili\.com\/x\/v2\/splash\/(show|event\/list2)\?/ then response.json.jq(`.data |= with_entries(if .key | IN("show", "event_list") then .value = [] else . end)`)
+
+[Script]
+# ===== 盒马（来源插件：Freshippo，tag=盒马开屏）=====
+http-response ^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querysinglepage\/ script-path=https://raw.githubusercontent.com/xingjiu29/Freshippo/refs/heads/main/Freeshippo.js, requires-body=true, binary-body-mode=false, timeout=15, tag=盒马开屏
+
+# ===== 华住会（来源插件：H Would Group，原组合 pattern 收窄至 getAppStartPage）=====
+http-response ^https:\/\/hweb-manager\.huazhu\.com\/start\/getAppStartPage script-path=https://raw.githubusercontent.com/xingjiu29/H-Would-Group/refs/heads/main/H%20Would%20Group.js, requires-body=true, timeout=10, tag=华住会开屏
+
+# ===== 肯德基（来源插件：KFC，原组合 pattern 收窄至 bootStrap 启动广告）=====
+http-response ^https?:\/\/(?:dynamicad\.kfc\.com\.cn\/api\/app\/newad\/bootStrap|res\.kfc\.com\.cn\/CRM\/kfcad\/bootStrap\/rn) script-path=https://raw.githubusercontent.com/xingjiu29/KFC/refs/heads/main/KFC.js, requires-body=true, timeout=10, tag=肯德基开屏
+
+# ===== 必胜客（来源插件：PizzaHut，原组合 pattern 收窄至 bootStrap 启动广告）=====
+http-response ^https?:\/\/dynamicad\.pizzahut\.com\.cn\/api\/app\/newad\/bootStrap script-path=https://raw.githubusercontent.com/xingjiu29/PizzaHut/refs/heads/main/PizzaHut.js, requires-body=true, timeout=10, tag=必胜客开屏
+
+# ===== 瑞幸咖啡（来源插件：LuckinCoffee，原组合 pattern 收窄至 adposNew 广告位）=====
+http-response ^https?:\/\/(?:e?capi|capisk)\.lkcoffee\.com\/resource\/m\/sys\/app\/adposNew(\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/LuckinCoffee/refs/heads/main/LuckinCoffee.js, requires-body=true, timeout=10, tag=瑞幸开屏
+
+# ===== 小红书（来源插件：Xiaohongshu fmz200，参数开关已内联为 enable=true）=====
+response if ${url} ~= /^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/system_service\/config\?/i then script("https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js") with enable=true, tag="小红书开屏广告", timeout=60, requires_body=true
+response if ${url} ~= /^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/system_service\/splash_config/i then script("https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js") with enable=true, tag="小红书开屏广告", timeout=60, requires_body=true
+
+# ===== 百度贴吧（来源：fmz200 BaiduTieba，原组合 pattern 收窄至 getSplashAd）=====
+response if ${url} ~= /^http(s:\/\/tiebac|:\/\/c\.tieba)\.baidu\.com\/c\/f\/ad\/getSplashAd$/i then script("https://raw.githubusercontent.com/app2smile/rules/master/js/tieba-json.js") with tag="贴吧开屏", timeout=10, requires_body=true
+
+# ===== 微博（来源：fmz200 WeiBo，launch 脚本）=====
+http-response ^https?:\/\/(sdk|wb)app\.uve\.weibo\.com(/interface/sdk/sdkad.php|/wbapplua/wbpullad.lua) script-path=https://raw.githubusercontent.com/zmqcherish/proxy-script/main/weibo_launch.js, requires-body=true, timeout=60, tag=微博开屏
+
+# ===== 淘宝（来源：fmz200 Taobao，splash 接口，参数开关已内联）=====
+response if ${url} ~= /^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.wireless\.home\.splash\.awesome\.get/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/myBlockAds.js") with enable=true, tag="淘宝开屏", timeout=60, requires_body=true
+
+[Mitm]
+hostname = mapi-app.bestpay.com.cn, acs-m.freshippo.com, y.gtimg.cn, kad.gotokeep.com, bootrealtime.uve.weibo.com, bootpreload.uve.weibo.com, sdkapp.uve.weibo.com, wbapp.uve.weibo.com, api.zhihu.com, acs.m.taobao.com, guide-acs.m.taobao.com, api.pinduoduo.com, api.yangkeduo.com, bd-api.kuwo.cn, apps.api.ke.com, baichuan.baidu.com, hweb-manager.huazhu.com, dynamicad.kfc.com.cn, res.kfc.com.cn, dynamicad.pizzahut.com.cn, capi.lkcoffee.com, capisk.lkcoffee.com, ecapi.lkcoffee.com, edith.xiaohongshu.com, edith.rnote.com, tiebac.baidu.com, c.tieba.baidu.com, app.bilibili.com
