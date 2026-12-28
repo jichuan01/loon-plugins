@@ -1,0 +1,13 @@
+#!name = 途虎养车积分签到
+#!desc = 每天 8:40 自动签到。首次在微信公众号搜索途虎小程序登录并点击积分页面抓取会话，看到成功通知即成（原作者 Zoo，QX 版转 Loon，2026-12-29）
+#!author = Zoo
+#!homepage = https://github.com/Crazy-Z7/Task
+#!icon = https://raw.githubusercontent.com/Crazy-Z7/Task/main/Image/IMG_0905.jpeg
+#!tag = 签到脚本
+
+[Script]
+http-request ^https:\/\/api\.tuhu\.cn\/User\/GetUserCurrentAndNextGradeInfo script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/tuhu-signin.js, timeout=10, tag=途虎抓会话
+cron "40 8 * * *" script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/tuhu-signin.js, timeout=30, tag=途虎养车积分签到
+
+[Mitm]
+hostname = api.tuhu.cn
