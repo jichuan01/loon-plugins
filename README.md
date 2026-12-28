@@ -5,6 +5,7 @@
 - `ChinaMobilePure.lpx`：中国移动净化与签到（原作者 cloinhc，脚本仍引用原作者/Tag36 的远程地址）
 - `NinebotSign.plugin` + `ninebot-2.9.js` 等脚本：九号智能电动车单号自动签到（原作者 QinyRui，上游原文件已删除，镜像保存于本仓库，脚本链接已改为本仓库）
 - `qqmusic.plugin` + `qqmusic.js`：QQ音乐签到与全部金币任务（原作者 TG@ZenMoFiShi，Loon 适配 Omni-2n，镜像于本仓库，每 20 分钟运行一次）
+- `ximalaya-remove-ads.plugin`：喜马拉雅去广告（原作者奶思，源自 fmz200/wool_scripts 的 Ximalaya.lpx，2026-12-17 版镜像于本仓库，无脚本，纯规则+重写；kelee 原版读不到，这是 GitHub 替代版，内容可能与 kelee 版不同）
 
 ## Loon 添加链接
 在 Loon 插件页点右上角 ＋ → 从 URL 添加，粘贴链接：
@@ -13,6 +14,7 @@
 - 中国移动净化与签到：`https://raw.githubusercontent.com/jichuan01/loon-plugins/main/ChinaMobilePure.lpx`
 - 九号签到：`https://raw.githubusercontent.com/jichuan01/loon-plugins/main/NinebotSign.plugin`
 - QQ音乐签到：`https://raw.githubusercontent.com/jichuan01/loon-plugins/main/qqmusic.plugin`
+- 喜马拉雅去广告：`https://raw.githubusercontent.com/jichuan01/loon-plugins/main/ximalaya-remove-ads.plugin`
 
 ## 注意
 - 公开仓库所有人可见，不要上传带 CK、token、订阅链接等个人信息的文件
@@ -20,6 +22,7 @@
 - 九号首次使用：插件设置里打开自动抓包开关，打开九号 App 签到页写入凭证后关掉抓包开关；需开 MitM 并信任证书，不要与旧九号签到插件叠用
 - 中国移动首次使用：先打开中国移动 App 签到页抓取凭证，抓到后关获取 CK 开关；需开 MitM 并信任证书，不要与旧中国移动净化/签到插件叠用
 - QQ音乐首次使用：开启插件和 MITM 后，打开一次 QQ音乐 金币签到页抓取登录材料；每 20 分钟自动跑签到/抽奖/金币任务
+- 喜马拉雅去广告首次使用：需开 MITM 并信任证书；可能要清除喜马拉雅缓存或重装才生效；插件设置里可关「隐藏 VIP/SVIP 入口」；不要与旧的喜马拉雅去广告插件叠用
 - 以后修改文件后提交到 GitHub，在 Loon 里更新插件即可同步
 
 ## 分流规则 rules/
