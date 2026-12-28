@@ -38,3 +38,6 @@
 - rules/AppleIntelligence.list
 - rules/rejectAd.list 广告拦截
 - cainiao-splash.plugin 菜鸟去开屏广告（源自 xingjiu29/Cainiao，只保留开屏部分，脚本 cainiao.js）
+
+## 只保留开屏广告 splash/
+`splash/` 目录是 30 个只保留去开屏广告部分的插件（2026-12-28 从 Loon 现有插件逐个审计提取，来源和原作者写在各文件头）。添加链接格式：`https://raw.githubusercontent.com/jichuan01/loon-plugins/main/splash/<文件名>-splash.plugin`。闲鱼、淘宝、小红书各有两份，二选一启用，不要与全场景去广告版叠用。
