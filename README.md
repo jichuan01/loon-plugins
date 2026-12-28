@@ -14,6 +14,9 @@
 - 中国移动净化与签到：`https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/ChinaMobilePure.lpx`
 - QQ音乐签到：`https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/qqmusic.plugin`
 - 喜马拉雅去广告：`https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/ximalaya-remove-ads.plugin`
+- 拼多多打卡签到：`https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/pdd-sign.plugin`
+- 一点万象签到：`https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/mixc-signin.plugin`
+- 途虎养车积分签到：`https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/tuhu-signin.plugin`
 - 微博全面去广告（奶思版，已去掉会员图标解锁条目）：`https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/weibo.plugin`
 - 九号出行签到（凉心版）：`https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/ninebot.plugin`
 
