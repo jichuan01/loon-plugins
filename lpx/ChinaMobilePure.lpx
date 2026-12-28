@@ -1,9 +1,9 @@
 #!name=中国移动净化与签到
 #!desc=由 Tag36 的 Surge 模块转换：中国移动 App 去广告净化（App 内「我的 → 我的服务 → 净化设置」调开关）+ 每日多账号自动签到。先打开中国移动 App 签到页抓取凭证，抓到后关获取 CK 开关。需开 MitM 并信任证书。注意与旧中国移动净化/签到插件不要叠用。
 #!author=cloinhc
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a9/fe/f0/a9fef059-ed0e-f7af-9b88-d91e6011c45d/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg
 #!tag=签到, 去广告, 中国移动
 #!date=2026-12-27
-#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/97/40/5e/97405e49-87bb-3f0a-bf3a-91cf8fdf99a0/AppIcon-0-0-1x_U007epad-0-1-0-0-sRGB-GLES2_U002c0-85-220.png/512x512bb.jpg
 #!version=1.0.2
 
 [Argument]

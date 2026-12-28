@@ -1,6 +1,7 @@
 #!name = 一点万象签到
 #!desc = 每天 0:01 自动签到。首次打开一点万象 App 触发抓取参数，看到通知即成（原作者怎么肥事，QX 版转 Loon，2026-12-29）
 #!author = 怎么肥事
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/33/49/dd/3349dd46-b5e9-d465-f660-de290d874d39/AppIcon-0-0-1x_U007emarketing-0-5-0-sRGB-85-220.png/512x512bb.jpg
 #!homepage = https://github.com/ZenmoFeiShi/Qx
 #!tag = 签到脚本
 

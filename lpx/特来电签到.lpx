@@ -1,6 +1,7 @@
 #!name = 特来电签到
 #!desc = 特来电小程序每日签到与 CK 自动刷新（由 Quantumult X 版转换，脚本已适配 Loon API）。先在特来电小程序「我的 → 签到」选择奖品并开始打卡，再进入签到页一次完成凭证捕获；每日 08:25 自动签到。脚本托管在 GitHub。
 #!author = TG@ZenMoFiShi（Loon 适配：Muse）
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/1d/0d/53/1d0d53b8-927e-7f17-e372-7aa20dd565ed/AppIcon-0-0-1x_U007ephone-0-1-0-sRGB-85-220.png/512x512bb.jpg
 #!homepage = https://github.com/ZenmoFeiShi/Qx
 
 [Script]
