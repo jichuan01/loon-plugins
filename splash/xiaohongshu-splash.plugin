@@ -1,0 +1,15 @@
+#!name = 小红书去开屏广告
+#!desc = 只保留去开屏广告部分：上游注释「开屏广告」2 条：system_service/config 的 splash/loading_img 与 splash_config，脚本已裁剪为仅这两分支。源自 https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partX/Xiaohongshu.lpx，2026-12-28 提取开屏部分，未保留首页/弹窗/搜索/我的页面等非开屏条目。需开启 MITM 并信任证书（纯规则条目除外）。
+#!author = 奶思 / fmz200（开屏部分提取：季川仓库版）
+#!homepage = https://github.com/fmz200/wool_scripts
+#!icon = https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/xiaohongshu.png
+#!tag = 去开屏广告
+# 上游原文：https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partX/Xiaohongshu.lpx
+
+[Script]
+# 开屏广告（上游注释）
+http-response ^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/system_service\/config\? script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/splash/xiaohongshu-splash.js, requires-body=true, timeout=60, tag=小红书开屏广告
+http-response ^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/system_service\/splash_config script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/splash/xiaohongshu-splash.js, requires-body=true, timeout=60, tag=小红书开屏广告
+
+[MitM]
+hostname = edith.xiaohongshu.com, edith.rnote.com

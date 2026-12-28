@@ -1,0 +1,20 @@
+#!name = 淘宝去开屏广告
+#!desc = 只保留去开屏广告部分：tao_splash 重写 + 开屏视频 cloudvideo、开屏图片 splash.awesome、开屏活动 poplayer 脚本条目，脚本已裁剪为仅淘宝三分支。源自 https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partT/Taobao.lpx，2026-12-28 提取开屏部分，未保留首页/弹窗/搜索/我的页面等非开屏条目。需开启 MITM 并信任证书（纯规则条目除外）。
+#!author = 奶思（开屏部分提取：季川仓库版）
+#!homepage = https://github.com/fmz200/wool_scripts
+#!icon = https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Taobao.png
+#!tag = 去开屏广告
+# 上游原文：https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partT/Taobao.lpx
+
+[Rewrite]
+# tao_splash 开屏
+request if ${url} ~= /^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.etao\.noah\.query\/.+tao_splash/i then reject_dict(200)
+
+[Script]
+# 淘宝开屏视频 cloudvideo + 开屏图片 splash.awesome（脚本内注释）
+http-response ^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(cloudvideo\.video\.query|wireless\.home\.splash\.awesome\.get) script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/splash/taobao-splash.js, requires-body=true, timeout=60, tag=淘宝-开屏广告
+# 淘宝开屏活动 poplayer（脚本内注释）
+http-response ^https?:\/\/poplayer\.template\.alibaba\.com\/\w+\.json script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/splash/taobao-splash.js, requires-body=true, timeout=60, tag=淘宝-开屏活动
+
+[MitM]
+hostname = acs.m.taobao.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com

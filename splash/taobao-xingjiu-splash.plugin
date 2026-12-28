@@ -1,0 +1,13 @@
+#!name = 淘宝去开屏广告（杏九版）
+#!desc = 只保留去开屏广告：mtop.taobao.wireless.home.splash.awesome.get 开屏接口。源自 xingjiu29/Taobao 淘宝去广告（作者杏九），2026-12-28 提取开屏部分；弹窗、信息流、首页/我的/搜索/商详等精简、跟踪与 HTTPDNS 规则均未保留。需开启 MITM 并信任证书。
+#!author = 杏九（开屏部分提取：季川仓库版）
+#!homepage = https://github.com/xingjiu29/Taobao
+#!icon = https://raw.githubusercontent.com/xingjiu29/Taobao/main/Taobao.png
+#!tag = 去开屏广告
+
+[Rewrite]
+# 开屏广告接口（splash.awesome.get）
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.taobao\.wireless\.home\.splash\.awesome\.get\/ reject-dict
+
+[MitM]
+hostname = acs.m.taobao.com, guide-acs.m.taobao.com, trade-acs.m.taobao.com
