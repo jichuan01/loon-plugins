@@ -1,0 +1,19 @@
+#!name = 肯德基去开屏广告
+#!desc = 只保留去开屏广告：dynamicad 的 newad/bootStrap 启动广告接口、res 的 CRM/kfcad/bootStrap/rn 开屏配置、configuration/index.json 中的 splash_screen。源自 xingjiu29/KFC 肯德基去广告（作者杏九），2026-12-28 提取开屏部分；弹窗、首页/会员中心/点餐页精简、跟踪域名与 IP 规则均未保留。需开启 MITM 并信任证书。
+#!author = 杏九（开屏部分提取：季川仓库版）
+#!homepage = https://github.com/xingjiu29/KFC
+#!icon = https://raw.githubusercontent.com/xingjiu29/KFC/main/KFC.png
+#!tag = 去开屏广告
+
+[Script]
+# 开屏配置缓存去重（仅 bootStrap/rn 与 configuration/index.json）
+http-request ^https?:\/\/res\.kfc\.com\.cn\/(?:CRM\/kfcad\/bootStrap\/rn\/|CRM\/kfcad\/configuration\/index\.json) script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/kfc.js, timeout=5, tag=肯德基-开屏缓存去重
+# 启动广告接口（bootStrap）
+http-response ^https?:\/\/dynamicad\.kfc\.com\.cn\/api\/app\/newad\/bootStrap(?:\?|$) script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/kfc.js, requires-body=true, timeout=10, tag=肯德基-开屏广告
+# 开屏配置（bootStrap/rn，脚本内删除 bootstrapad 字段）
+http-response ^https?:\/\/res\.kfc\.com\.cn\/CRM\/kfcad\/bootStrap\/rn\/[^?]+\.json script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/kfc.js, requires-body=true, timeout=10, tag=肯德基-开屏配置
+# splash_screen 配置
+http-response ^https?:\/\/res\.kfc\.com\.cn\/CRM\/kfcad\/configuration\/index\.json(?:\?|$) script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/kfc.js, requires-body=true, timeout=10, tag=肯德基-splash_screen
+
+[MitM]
+hostname = dynamicad.kfc.com.cn, res.kfc.com.cn

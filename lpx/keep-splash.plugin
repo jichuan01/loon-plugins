@@ -1,0 +1,14 @@
+#!name = Keep去开屏广告
+#!desc = 只保留去开屏广告部分：kad 开屏广告请求接口（上游注释「屏蔽开屏广告请求」）。源自 https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partK/Keep.lpx，2026-12-28 提取开屏部分，未保留首页/弹窗/搜索/我的页面等非开屏条目。需开启 MITM 并信任证书（纯规则条目除外）。
+#!author = 奶思（开屏部分提取：季川仓库版）
+#!homepage = https://github.com/fmz200/wool_scripts
+#!icon = https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Keep.png
+#!tag = 去开屏广告
+# 上游原文：https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partK/Keep.lpx
+
+[Rewrite]
+# 屏蔽开屏广告请求
+request if ${url} ~= /^https?:\/\/kad\.gotokeep\.com\/op-engine-webapp\/v\d\/ad/i then reject(404)
+
+[MitM]
+hostname = kad.gotokeep.com
