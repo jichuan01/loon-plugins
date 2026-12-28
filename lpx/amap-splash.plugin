@@ -22,6 +22,14 @@ request if ${url} ~= /^https?:\/\/optimus-ads\.amap\.com\/uploadimg\/[a-zA-Z0-9]
 request if ${url} ~= /^https?:\/\/amap-aos-info-nogw\.amap\.com\/ws\/aos\/alimama\/splash_screen_rt/i then reject(404)
 ^https?:\/\/m5-zb\.amap\.com\/ws\/(?:promotion-web\/resource|galaxy\/(?:show|resource)|yuece\/|boss\/transportation\/diversion\/amap_c_card) reject
 
+response if ${url} ~= /^https?:\/\/m5\.amap\.com\/ws\/shield\/dsp\/profile\/index\//i then response.json.delete("data.cardList[3]")
+response if ${url} ~= /^https?:\/\/m5\.amap\.com\/ws\/shield\/dsp\/profile\/index\//i then response.json.delete("data.cardList[3]")
+response if ${url} ~= /^https?:\/\/m5\.amap\.com\/ws\/shield\/dsp\/profile\/index\//i then response.json.delete("data.cardList[3]")
+response if ${url} ~= /^https?:\/\/m5\.amap\.com\/ws\/shield\/dsp\/profile\/index\//i then response.json.delete("data.cardList[3]")
+response if ${url} ~= /^https?:\/\/m5\.amap\.com\/ws\/shield\/dsp\/profile\/index\//i then response.json.delete("data.cardList[3]")
+response if ${url} ~= /^https?:\/\/m5\.amap\.com\/ws\/shield\/dsp\/profile\/index\//i then response.json.delete("data.cardList[3]")
+response if ${url} ~= /^https?:\/\/m5\.amap\.com\/ws\/shield\/dsp\/profile\/index\//i then response.json.delete("data.cardList[3]")
+
 [Script]
 http-response ^https?:\/\/m5\.amap\.com\/ws\/info_bff\/contentFeed script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/amap-splash.js, requires-body=true, timeout=10, tag=高德首页删瀑布流
 http-response ^https?:\/\/m5\.amap\.com\/ws\/shield\/dsp\/profile\/index\/ script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/amap-splash.js, requires-body=true, timeout=10, tag=高德我的页删猜你喜欢
