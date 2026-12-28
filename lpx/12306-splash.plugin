@@ -1,0 +1,14 @@
+#!name = 12306去开屏广告
+#!desc = 只保留去开屏广告部分：ad.12306.cn getAdList 广告位接口（脚本按 placementNo 返回无广告），脚本整份镜像。源自 https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/part1/12306.lpx，2026-12-28 提取开屏部分，未保留首页/弹窗/搜索/我的页面等非开屏条目。需开启 MITM 并信任证书（纯规则条目除外）。
+#!author = 奶思（插件）/ kokoryh（12306.js 脚本）（开屏部分提取：季川仓库版）
+#!homepage = https://github.com/kokoryh/Script
+#!icon = https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/12306.png
+#!tag = 去开屏广告
+# 上游原文：https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/part1/12306.lpx
+
+[Script]
+# 开屏广告位 getAdList
+http-request ^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/12306-splash.js, requires-body=true, timeout=60, tag=12306-开屏广告
+
+[MitM]
+hostname = ad.12306.cn
