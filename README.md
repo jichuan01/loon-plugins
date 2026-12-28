@@ -6,6 +6,7 @@
 - `NinebotSign.plugin` + `ninebot-2.9.js` 等脚本：九号智能电动车单号自动签到（原作者 QinyRui，上游原文件已删除，镜像保存于本仓库，脚本链接已改为本仓库）
 - `qqmusic.plugin` + `qqmusic.js`：QQ音乐签到与全部金币任务（原作者 TG@ZenMoFiShi，Loon 适配 Omni-2n，镜像于本仓库，每 20 分钟运行一次）
 - `ximalaya-remove-ads.plugin`：喜马拉雅去广告（原作者奶思，源自 fmz200/wool_scripts 的 Ximalaya.lpx，2026-12-17 版镜像于本仓库，无脚本，纯规则+重写；kelee 原版读不到，这是 GitHub 替代版，内容可能与 kelee 版不同）
+- `ninebot.plugin` + `ninebot.js`：九号出行签到（原作者凉心，52Lxcloud/ScriptKit 镜像，每日 08:10 自动签到、自动开盲盒；与 QinyRui 版 NinebotSign.plugin 二选一启用）
 
 ## Loon 添加链接
 在 Loon 插件页点右上角 ＋ → 从 URL 添加，粘贴链接：
@@ -15,6 +16,7 @@
 - 九号签到：`https://raw.githubusercontent.com/jichuan01/loon-plugins/main/NinebotSign.plugin`
 - QQ音乐签到：`https://raw.githubusercontent.com/jichuan01/loon-plugins/main/qqmusic.plugin`
 - 喜马拉雅去广告：`https://raw.githubusercontent.com/jichuan01/loon-plugins/main/ximalaya-remove-ads.plugin`
+- 九号出行签到（凉心版）：`https://raw.githubusercontent.com/jichuan01/loon-plugins/main/ninebot.plugin`
 
 ## 注意
 - 公开仓库所有人可见，不要上传带 CK、token、订阅链接等个人信息的文件
