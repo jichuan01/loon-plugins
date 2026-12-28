@@ -1,0 +1,14 @@
+#!name = 起点读书去开屏广告
+#!desc = 只保留去开屏广告：开屏接口 getsplashscreen（mage 与 magev6 两个域名）。源自 fmz200/wool_scripts 起点读书去广告（作者奶思），2026-12-28 提取开屏部分。原插件的书架广告、投票/章末推广、我的页面内测推广、发现页图标等非开屏条目已去掉；原插件中注释停用的 app2smile 脚本未纳入。需开启 MITM 并信任证书。
+#!author = 奶思（开屏部分提取：季川仓库版）
+#!homepage = https://github.com/fmz200/wool_scripts
+#!icon = https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/QiDianReading.png
+#!tag = 去开屏广告
+
+[Rewrite]
+# 开屏广告接口（getsplashscreen）
+request if ${url} ~= /^https?:\/\/mage\.if\.qidian\.com\/argus\/api\/v\d\/client\/getsplashscreen/i then reject(404)
+request if ${url} ~= /^https?:\/\/magev6.if.qidian.com\/argus\/api\/v4\/client\/getsplashscreen?/i then reject(404)
+
+[MitM]
+hostname = mage.if.qidian.com, magev6.if.qidian.com
