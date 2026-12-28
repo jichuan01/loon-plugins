@@ -1,0 +1,30 @@
+#!name = 高德地图去广告（精简版）
+#!desc = 奶思版基础上精简：去开屏、首页删下方瀑布流、我的页删猜你喜欢及以下、打车页删推广横幅/优惠气泡/活动入口仅保留上方功能。需开启 MITM 并信任证书（2026-12-29 季川版）
+#!author = 奶思（精简：季川仓库版）
+#!homepage = https://github.com/fmz200/wool_scripts
+#!icon = https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/AutoNavi.png
+#!tag = 去广告
+
+[Rule]
+DOMAIN-SUFFIX,adiu.amap.com, REJECT
+DOMAIN, aboard.apilocate.amap.com, REJECT
+DOMAIN, apiinit.amap.com, REJECT
+DOMAIN-SUFFIX,logs.amap.com, REJECT
+DOMAIN-SUFFIX,optimus-ads.amap.com, REJECT
+DOMAIN-SUFFIX,page.amap.com, REJECT
+DOMAIN-SUFFIX,shouji.sougou.com, REJECT
+DOMAIN-SUFFIX,u51.me, REJECT
+
+[Rewrite]
+request if ${url} ~= /^https?:\/\/m5\.amap\.com\/ws\/shield\/dsp\/app\/startup\/init\?/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/m5\.amap\.com\/ws\/valueadded\//i then reject(404)
+request if ${url} ~= /^https?:\/\/optimus-ads\.amap\.com\/uploadimg\/[a-zA-Z0-9]+.gif/i then reject(200)
+request if ${url} ~= /^https?:\/\/amap-aos-info-nogw\.amap\.com\/ws\/aos\/alimama\/splash_screen_rt/i then reject(404)
+^https?:\/\/m5-zb\.amap\.com\/ws\/(?:promotion-web\/resource|galaxy\/(?:show|resource)|yuece\/|boss\/transportation\/diversion\/amap_c_card) reject
+
+[Script]
+http-response ^https?:\/\/m5\.amap\.com\/ws\/info_bff\/contentFeed script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/amap-clean.js, requires-body=true, timeout=10, tag=高德首页删瀑布流
+http-response ^https?:\/\/m5\.amap\.com\/ws\/shield\/dsp\/profile\/index\/ script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/amap-clean.js, requires-body=true, timeout=10, tag=高德我的页删猜你喜欢
+
+[MitM]
+hostname = m5.amap.com, m5-zb.amap.com, optimus-ads.amap.com, amap-aos-info-nogw.amap.com
