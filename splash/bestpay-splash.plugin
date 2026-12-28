@@ -1,0 +1,13 @@
+#!name = 翼支付去开屏广告
+#!desc = 只保留去开屏广告：unionOpenAds 开屏广告接口。源自 chaoscard/proxyrules 的 BestPay.lpx（作者 chaoscard，原 desc 即屏蔽翼支付开屏广告），2026-12-28 提取；上游本就只有这一条开屏重写，未删减。需开启 MITM 并信任证书。
+#!author = chaoscard（开屏部分提取：季川仓库版）
+#!homepage = https://github.com/chaoscard/proxyrules
+#!icon = https://raw.githubusercontent.com/chaoscard/proxyrules/master/bestpay.png
+#!tag = 去开屏广告
+
+[Rewrite]
+# 拦截开屏广告接口（unionOpenAds）
+^https?:\/\/mapi-app\.bestpay\.com\.cn\/gapi\/appClient\/noEnc\/unionOpenAds - reject-200
+
+[MITM]
+hostname = mapi-app.bestpay.com.cn

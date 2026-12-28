@@ -1,0 +1,14 @@
+#!name = 贝壳找房去开屏广告
+#!desc = 只保留去开屏广告部分：bootpage 启动页配置接口（同条 getactivityconfig 活动配置已去掉）。源自 https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partB/BeiKeZhaoFang.lpx，2026-12-28 提取开屏部分，未保留首页/弹窗/搜索/我的页面等非开屏条目。需开启 MITM 并信任证书（纯规则条目除外）。
+#!author = 奶思（开屏部分提取：季川仓库版）
+#!homepage = https://github.com/fmz200/wool_scripts
+#!icon = https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/BeiKeZhaoFang.png
+#!tag = 去开屏广告
+# 上游原文：https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partB/BeiKeZhaoFang.lpx
+
+[Rewrite]
+# 启动页 bootpage
+request if ${url} ~= /^https?:\/\/apps\.api\.ke\.com\/config\/config\/bootpage/i then reject(404)
+
+[MitM]
+hostname = apps.api.ke.com

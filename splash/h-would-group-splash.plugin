@@ -1,0 +1,13 @@
+#!name = 华住会去开屏广告
+#!desc = 只保留去开屏广告：start/getAppStartPage 启动页接口，删除返回的 content。源自 xingjiu29/H-Would-Group 华住会去广告（作者杏九），2026-12-28 提取开屏部分；弹窗、搜索推荐词、首页/我的页/会员页/底栏/酒店详情精简与静态配置同步均未保留。需开启 MITM 并信任证书。
+#!author = 杏九（开屏部分提取：季川仓库版）
+#!homepage = https://github.com/xingjiu29/H-Would-Group
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f9/29/b7/f929b755-1557-1574-6109-6cc4b48e8b3e/AppIcon-0-1x_U007ephone-0-11-0-85-220-0.png/512x512bb.jpg
+#!tag = 去开屏广告
+
+[Script]
+# 启动页（getAppStartPage）
+http-response ^https:\/\/hweb-manager\.huazhu\.com\/start\/getAppStartPage script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/splash/h-would-group.js, requires-body=true, timeout=10, tag=华住会-开屏广告
+
+[MITM]
+hostname = hweb-manager.huazhu.com

@@ -1,0 +1,18 @@
+#!name = 盒马去开屏广告
+#!desc = 只保留去开屏广告：mtop.wdk.render.querysinglepage 开屏场景（脚本删除 poweron_ad/powerOnAd/startup/explosion_screen 场景）。源自 xingjiu29/Freshippo 盒马去广告（作者杏九），2026-12-28 提取开屏部分；弹窗、首页/购物车/我的页/搜索精简与 QUIC 规则均未保留，请求头重写已收窄到开屏接口。需开启 MITM 并信任证书。
+#!author = 杏九（开屏部分提取：季川仓库版）
+#!homepage = https://github.com/xingjiu29/Freshippo
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/62/87/c5/6287c516-8cb9-0605-796c-f33f1fb8acaf/AppIcon-0-1x_U007emarketing-0-8-0-sRGB-85-220-0.png/512x512bb.jpg
+#!tag = 去开屏广告
+
+[Rewrite]
+# 仅开屏接口的编码处理（上游为全域，此处收窄）
+^https?:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querysinglepage\/ header-replace Accept-Encoding gzip
+^https?:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querysinglepage\/ header-del available-dictionary Available-Dictionary x-zstd X-Zstd
+
+[Script]
+# 开屏场景（querysinglepage）
+http-response ^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querysinglepage\/ script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/splash/freshippo.js, requires-body=true, binary-body-mode=false, timeout=15, tag=盒马-开屏广告
+
+[Mitm]
+hostname = acs-m.freshippo.com

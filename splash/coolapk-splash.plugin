@@ -1,0 +1,14 @@
+#!name = 酷安去开屏广告
+#!desc = 只保留去开屏广告部分：main/init 整体配置中 entityId 945 开屏广告项，脚本已裁剪为仅删 945（944 热搜、6390 首页 Tab、酷品已去掉）。源自 https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partK/Coolapk.lpx，2026-12-28 提取开屏部分，未保留首页/弹窗/搜索/我的页面等非开屏条目。需开启 MITM 并信任证书（纯规则条目除外）。
+#!author = 奶思（插件，脚本 quote RuCu6）（开屏部分提取：季川仓库版）
+#!homepage = https://github.com/fmz200/wool_scripts
+#!icon = https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Coolapk.png
+#!tag = 去开屏广告
+# 上游原文：https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partK/Coolapk.lpx
+
+[Script]
+# main/init 配置中的开屏广告项（entityId 945）
+http-response ^https?:\/\/api\.coolapk\.com\/v6\/main\/init script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/splash/coolapk-splash.js, requires-body=true, timeout=60, tag=酷安-开屏广告
+
+[MitM]
+hostname = api.coolapk.com
