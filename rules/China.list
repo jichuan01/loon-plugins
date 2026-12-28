@@ -72,3 +72,6 @@ IP-CIDR6,2a0b:b580::/48,no-resolve
 IP-CIDR6,2a0b:b581::/48,no-resolve
 IP-CIDR6,2a0b:b582::/48,no-resolve
 IP-CIDR6,2a0b:b583::/48,no-resolve
+
+# 以下为 kelee 原规则补齐（2026-12-28 对比合并，来源 https://kelee.one/Tool/Loon/Lsr/REGION_SPLITTER.lsr）
+GEOIP,cn

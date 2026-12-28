@@ -149,3 +149,6 @@ IP-CIDR6,::/127,no-resolve
 IP-CIDR6,fc00::/7,no-resolve
 IP-CIDR6,fe80::/10,no-resolve
 IP-CIDR6,ff00::/8,no-resolve
+
+# 以下为 kelee 原规则补齐（2026-12-28 对比合并，来源 https://kelee.one/Tool/Loon/Lsr/LAN_SPLITTER.lsr）
+IP-CIDR6,::1/128,no-resolve
