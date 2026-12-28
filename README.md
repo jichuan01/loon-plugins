@@ -10,11 +10,11 @@
 ## Loon 添加链接
 在 Loon 插件页点右上角 ＋ → 从 URL 添加，粘贴链接：
 
-- 特来电签到：`https://raw.githubusercontent.com/jichuan01/loon-plugins/main/%E7%89%B9%E6%9D%A5%E7%94%B5%E7%AD%BE%E5%88%B0.lpx`
-- 中国移动净化与签到：`https://raw.githubusercontent.com/jichuan01/loon-plugins/main/ChinaMobilePure.lpx`
-- QQ音乐签到：`https://raw.githubusercontent.com/jichuan01/loon-plugins/main/qqmusic.plugin`
-- 喜马拉雅去广告：`https://raw.githubusercontent.com/jichuan01/loon-plugins/main/ximalaya-remove-ads.plugin`
-- 九号出行签到（凉心版）：`https://raw.githubusercontent.com/jichuan01/loon-plugins/main/ninebot.plugin`
+- 特来电签到：`https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/%E7%89%B9%E6%9D%A5%E7%94%B5%E7%AD%BE%E5%88%B0.lpx`
+- 中国移动净化与签到：`https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/ChinaMobilePure.lpx`
+- QQ音乐签到：`https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/qqmusic.plugin`
+- 喜马拉雅去广告：`https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/ximalaya-remove-ads.plugin`
+- 九号出行签到（凉心版）：`https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/ninebot.plugin`
 
 ## 注意
 - 公开仓库所有人可见，不要上传带 CK、token、订阅链接等个人信息的文件
@@ -39,5 +39,5 @@
 - rules/rejectAd.list 广告拦截
 - cainiao-splash.plugin 菜鸟去开屏广告（源自 xingjiu29/Cainiao，只保留开屏部分，脚本 cainiao.js）
 
-## 只保留开屏广告 splash/
-`splash/` 目录是 30 个只保留去开屏广告部分的插件（2026-12-28 从 Loon 现有插件逐个审计提取，来源和原作者写在各文件头）。添加链接格式：`https://raw.githubusercontent.com/jichuan01/loon-plugins/main/splash/<文件名>-splash.plugin`。闲鱼、淘宝、小红书各有两份，二选一启用，不要与全场景去广告版叠用。
+## 插件目录 lpx/
+`lpx/` 目录放全部插件：之前的签到/去广告插件和 30 个只保留去开屏广告部分的插件都在这里（2026-12-28 从 Loon 现有插件逐个审计提取，来源和原作者写在各文件头）。添加链接格式：`https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/<文件名>-splash.plugin`。闲鱼、淘宝、小红书各有两份，二选一启用，不要与全场景去广告版叠用。
