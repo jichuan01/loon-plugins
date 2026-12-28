@@ -21,3 +21,16 @@
 - 中国移动首次使用：先打开中国移动 App 签到页抓取凭证，抓到后关获取 CK 开关；需开 MitM 并信任证书，不要与旧中国移动净化/签到插件叠用
 - QQ音乐首次使用：开启插件和 MITM 后，打开一次 QQ音乐 金币签到页抓取登录材料；每 20 分钟自动跑签到/抽奖/金币任务
 - 以后修改文件后提交到 GitHub，在 Loon 里更新插件即可同步
+
+## 分流规则 rules/
+- rules/WeChat.list 微信直连
+- rules/Spotify.list
+- rules/Telegram.list
+- rules/TikTok.list
+- rules/AI.list（OpenAI+Claude+Gemini 合并）
+- rules/Speedtest.list
+- rules/Lan.list
+- rules/China.list
+- rules/BlockiOSUpdate.list 屏蔽更新
+- rules/AppleIntelligence.list
+- rules/rejectAd.list 广告拦截
