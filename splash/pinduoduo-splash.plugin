@@ -1,0 +1,16 @@
+#!name = 拼多多去开屏广告
+#!desc = 只保留去开屏广告部分：cappuccino/splash 开屏接口 + 上游注释「多多买菜 开屏广告」条目。源自 https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partP/Pinduoduo.lpx，2026-12-28 提取开屏部分，未保留首页/弹窗/搜索/我的页面等非开屏条目。需开启 MITM 并信任证书（纯规则条目除外）。
+#!author = 奶思（开屏部分提取：季川仓库版）
+#!homepage = https://github.com/fmz200/wool_scripts
+#!icon = https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/pinduoduo.png
+#!tag = 去开屏广告
+# 上游原文：https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partP/Pinduoduo.lpx
+
+[Rewrite]
+# 开屏 splash
+request if ${url} ~= /^https?:\/\/api\.(pinduoduo|yangkeduo)\.com\/api\/cappuccino\/splash/i then reject(404)
+# 多多买菜 开屏广告（上游注释）
+response if ${url} ~= /^https?:\/\/mobile\.yangkeduo\.com\/proxy\/api\/api\/express\/post\/waybill\/red_packet\/goods_list$/i then response.body.replace(/"list":\[.+\]/, "\"list\":[]")
+
+[MitM]
+hostname = api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com
