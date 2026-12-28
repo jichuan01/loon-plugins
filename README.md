@@ -34,3 +34,4 @@
 - rules/BlockiOSUpdate.list 屏蔽更新
 - rules/AppleIntelligence.list
 - rules/rejectAd.list 广告拦截
+- cainiao-splash.plugin 菜鸟去开屏广告（源自 xingjiu29/Cainiao，只保留开屏部分，脚本 cainiao.js）

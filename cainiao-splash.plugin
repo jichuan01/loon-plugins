@@ -1,0 +1,29 @@
+#!name = 菜鸟去开屏广告
+#!desc = 只保留去开屏广告：开屏云控配置、支付宝小程序开屏、flyad 开屏接口、开屏广告位禁止。源自 xingjiu29/Cainiao 菜鸟去广告（作者杏九），2026-12-28 提取开屏部分镜像到季川仓库。需开启 MITM 并信任证书。
+#!author = 杏九（开屏部分提取：季川仓库版）
+#!homepage = https://github.com/xingjiu29/Cainiao
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e7/54/bb/e754bbfe-71e5-6134-4019-3e4673ddd2fd/AppIcon-0-0-1x_U007ephone-0-1-0-sRGB-85-220-0.png/512x512bb.jpg
+#!tag = 去开屏广告
+
+[Rule]
+# 开屏广告 SDK（穿山甲/优量汇相关）
+DOMAIN, tnc3-alisc1.zijieapi.com, REJECT-NO-DROP
+DOMAIN, mssdk.volces.com, REJECT-NO-DROP
+DOMAIN, adgw.alipay.com, REJECT-NO-DROP
+
+[Rewrite]
+# flyad 开屏广告接口
+^https?:\/\/(?:guide-acs\.m\.taobao\.com|cn-acs\.m\.cainiao\.com|netflow-mtop\.cainiao\.com)\/(?:gw|h5)\/mtop\.cainiao\.adx\.flyad\.getad(?:\.cn)?\/ mock-response-body data-type=text data={"api":"mtop.cainiao.adx.flyad.getad","data":{"result":{"flyAdList":[]}},"ret":["SUCCESS::调用成功"],"v":"1.0"} status-code=200 header="Content-Type: application/json; charset=utf-8"
+
+[Script]
+# 开屏云控本地下发（launch_splash）
+http-request ^https?:\/\/dorangesource\.alicdn\.com\/nscn[a-z]+\.json(\?|$) script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/cainiao.js, timeout=10, tag=菜鸟-开屏云控
+# 支付宝小程序开屏
+http-request ^https?:\/\/mobilegw(?:-sibling)?\.alipay\.com\/mgw\.htm(\?|$) script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/cainiao.js, requires-body=true, timeout=10, tag=菜鸟-支付宝小程序开屏
+# 云控索引接管
+http-response ^https?:\/\/dorangesource\.alicdn\.com\/im[a-z0-9]+\.json(\?|$) script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/cainiao.js, requires-body=true, timeout=10, tag=菜鸟-云控索引
+# 开屏广告位（pit 553 forbidSplashAdInfo 等）
+http-response ^https?:\/\/(cn-acs\.m\.cainiao\.com|netflow-mtop\.cainiao\.com|guide-acs\.m\.taobao\.com)\/(gw|h5)\/(mtop\.cainiao\.guoguo\.nbnetflow\.ads\.(mshow|show(\.login)?|batch\.show(\.v2)?)(\.cn)?|mtop\.cainiao\.guoguo\.tdwxgateway\.ads\.show(\.cn)?)\/ script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/cainiao.js, requires-body=true, timeout=10, tag=菜鸟-开屏广告位
+
+[MitM]
+hostname = cn-acs.m.cainiao.com, netflow-mtop.cainiao.com, dorangesource.alicdn.com, guide-acs.m.taobao.com, mobilegw.alipay.com, mobilegw-sibling.alipay.com
