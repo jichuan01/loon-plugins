@@ -2,7 +2,7 @@
 #!desc=解锁安心记加班（记加班）VIP会员功能
 #!author=彭于晏
 #!homepage=https://t.me/py996
-
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/15/68/94/156894a1-dc22-7a9e-d612-0992b4b11634/AppIcon-0-0-1x_U007emarketing-0-6-0-sRGB-85-220.png/512x512bb.jpg
 [Script]
 http-response ^https?://market-gateway\.julanling\.com/member/api2/vip/getFunctionVipStatus script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/julanling.js, requires-body=true, timeout=10, tag=安心记加班VIP
 
