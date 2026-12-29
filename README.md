@@ -18,6 +18,7 @@
 - 一点万象签到：`https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/mixc-signin.plugin`
 - 途虎养车积分签到：`https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/tuhu-signin.plugin`
 - 菜鸟去广告（全面版，保留会员卡）：`https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/cainiao.plugin`
+- 网易云音乐去广告（精简版）：`https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/netease.plugin`
 - 微博全面去广告（奶思版，已去掉会员图标解锁条目）：`https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/weibo.plugin`
 - 九号出行签到（凉心版）：`https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/ninebot.plugin`
 
