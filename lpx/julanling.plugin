@@ -1,0 +1,10 @@
+#!name=安心记加班 VIP解锁
+#!desc=解锁安心记加班（记加班）VIP会员功能
+#!author=彭于晏
+#!homepage=https://t.me/py996
+
+[Script]
+http-response ^https?://market-gateway\.julanling\.com/member/api2/vip/getFunctionVipStatus script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/julanling.js, requires-body=true, timeout=10, tag=安心记加班VIP
+
+[MITM]
+hostname = market-gateway.julanling.com
