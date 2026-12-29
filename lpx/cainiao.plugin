@@ -80,6 +80,8 @@ DOMAIN, mobilegw-sibling.alipay.com, DIRECT
 # 我的页热门活动/包裹超时补贴（季川 2026-12-29 抓包定位）
 ^https?:\/\/(?:cn-acs\.m\.cainiao\.com|guide-acs\.m\.taobao\.com)\/(?:gw|h5)\/mtop\.cncreditmarket\.config\.getuserpageconfig(?:\.cn)?\/ mock-response-body data-type=text data={"api":"mtop.cncreditmarket.config.getuserpageconfig","data":{},"ret":["SUCCESS::调用成功"],"v":"1.0"} status-code=200 header="Content-Type: application/json; charset=utf-8"
 ^https?:\/\/(?:cn-acs\.m\.cainiao\.com|guide-acs\.m\.taobao\.com)\/(?:gw|h5)\/mtop\.com\.cainiao\.cncreditmarket\.hit\.getactivityhit(?:\.cn)?\/ mock-response-body data-type=text data={"api":"mtop.com.cainiao.cncreditmarket.hit.getactivityhit","data":{},"ret":["SUCCESS::调用成功"],"v":"1.0"} status-code=200 header="Content-Type: application/json; charset=utf-8"
+# 我的页活动中心/积分小组件（季川 2026-12-29 新抓包定位）
+^https?:\/\/(?:cn-acs\.m\.cainiao\.com|cnactivitycenter-mtop\.cainiao\.com|guide-acs\.m\.taobao\.com)\/(?:gw|h5)\/mtop\.(?:cnactivitycenter\.|cainiao\.cncreditmarket\.apppointsmall\.)[^/]+\/ mock-response-body data-type=text data={"api":"mtop.cainiao.activity","data":{},"ret":["SUCCESS::调用成功"],"v":"1.0"} status-code=200 header="Content-Type: application/json; charset=utf-8"
 ^https?:\/\/nbcps-mtop\.cainiao\.com\/(?:gw|h5)\/mtop\.cainiao\.nbcps\.presentation\.fetch(?:\.cn)?\/ reject
 
 [Script]
