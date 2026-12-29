@@ -4,8 +4,9 @@ var u=(typeof $request!=="undefined"&&$request.url)||"";
 if(/e2e\.engine\.page\.fetch/.test(u)&&typeof $response!=="undefined"&&$response.body){
 var kw=["热门活动","红包乐园","欢乐赢红包","地图寻宝","万人团","包裹超时补贴","超时补贴"];
 var body=$response.body;
-if(kw.some(function(k){return body.indexOf(k)>-1})){
+if(kw.some(function(k){return body.indexOf(k)>-1})||body.indexOf('"activity"')>-1||body.indexOf('"banner"')>-1){
 var obj=JSON.parse(body);
+try{var d=obj&&obj.data&&obj.data.data;if(d){delete d.banner;delete d.activity;}}catch(e){}
 var clean=function(o){
 if(Array.isArray(o)){return o.filter(function(it){var s="";try{s=JSON.stringify(it)}catch(e){}return !kw.some(function(k){return s.indexOf(k)>-1})}).map(clean)}
 if(o&&typeof o==="object"){Object.keys(o).forEach(function(k){o[k]=clean(o[k])});return o}
