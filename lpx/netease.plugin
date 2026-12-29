@@ -47,6 +47,10 @@ request if ${url} ~= /^https?:\/\/interface\d?\.music\.163.com\/eapi\/(mlivestre
 # 弹窗广告：开屏/活动弹窗下发
 request if ${url} ~= /^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/(ad\/get|social\/event\/bff\/ad\/resources|link\/scene\/show|activity\/.*popup|popup\/)/i then reject_dict(200)
 
+# 开屏广告：loading 素材与配置全拦
+request if ${url} ~= /^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/ad\//i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/(ipv4|interface\d?|music)\.music\.163\.com\/x?e?api\/(sp\/flow\/popup|delivery\/cashier\/alg\/popup)/i then reject_dict(200)
+
 [Script]
 # mian | 热推、有话想说、分享一下、歌曲下的祝福等小提示去除 ｜ 评论区 乐迷、星评等级 关注 等 图标去除
 response if ${url} ~= /^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/(batch|v\d\/resource\/comment\/floor\/get)/i then script("https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/netease.js") with tag="ne_mian", timeout=20, requires_body=true, binary_body_mode=true
