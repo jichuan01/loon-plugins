@@ -1,0 +1,17 @@
+#!name = 中国电信去开屏广告
+#!desc = 拦截开屏活动配置与小程序推广列表（2026-12-29 季川版，基于抓包）
+#!author = 季川仓库版
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/cd/8b/a7/cd8ba720-a9b2-6d93-668d-6cf2b111372d/AppIcon-0-0-1x_U007ephone-0-1-0-sRGB-85-220.png/512x512bb.jpg
+#!raw-url = https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/telecom-splash.plugin
+#!tag = 去开屏广告
+
+[Rule]
+DOMAIN,appupdates.189.cn,REJECT
+DOMAIN-SUFFIX,bigdata-behaviordata.189.cn,REJECT
+DOMAIN,res-behaviordata-app.189.cn,REJECT
+
+[Rewrite]
+^https?:\/\/capp\.189\.cn(?::443)?\/mobile\/pa\/queryMiniList reject
+
+[MitM]
+hostname = capp.189.cn
