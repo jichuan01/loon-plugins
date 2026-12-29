@@ -21,6 +21,9 @@
 # 1.2.3.4/24      /24表示网络的子网掩码长度，即前24位是网络部分，后8位是主机部分。这种表示法常用于描述特定范围内的IP地址
 # 6.7.8.9/32      /32表示整个32位的IP地址都用于表示这一个地址，即单独的一个IP地址
 #############################################
+DOMAIN,tmead.y.qq.com,DIRECT
+DOMAIN,tmeadbak.y.qq.com,DIRECT
+DOMAIN,tmeadcomm.y.qq.com,DIRECT
 
 
 
@@ -1747,19 +1750,19 @@ DOMAIN, adclick.tencentmusic.com
 DOMAIN, otheve.beacon.qq.com
 DOMAIN, monitor.music.qq.com
 DOMAIN, stat.y.qq.com
-DOMAIN, tmead.y.qq.com-NO-DROP
+# 已改为直连（QQ音乐金币任务需要）：DOMAIN, tmead.y.qq.com-NO-DROP
 DOMAIN, oth.str.mdt.qq.com
 DOMAIN, h.trace.qq.com
 DOMAIN, sdk.e.qq.com
 DOMAIN, p.l.qq.com
 DOMAIN, us.l.qq.com
 DOMAIN, tangram.e.qq.com
-DOMAIN, tmeadbak.y.qq.com-NO-DROP
+# 已改为直连（QQ音乐金币任务需要）：DOMAIN, tmeadbak.y.qq.com-NO-DROP
 DOMAIN-SUFFIX, imtmp.net
-DOMAIN, tmeadcomm.y.qq.com
+# 已改为直连（QQ音乐金币任务需要）：DOMAIN, tmeadcomm.y.qq.com
 DOMAIN, ad.tencentmusic.com
 DOMAIN, adstats.tencentmusic.com
-DOMAIN, tmead.y.qq.com
+# 已改为直连（QQ音乐金币任务需要）：DOMAIN, tmead.y.qq.com
 DOMAIN-SUFFIX, rqd.qq.com
 DOMAIN-SUFFIX, wup.imtt.qq.com
 DOMAIN-SUFFIX, gdt.qq.com
