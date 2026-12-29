@@ -16,5 +16,7 @@ DOMAIN,appgo.189.cn,REJECT
 [Rewrite]
 ^https?:\/\/capp\.189\.cn(?::443)?\/mobile\/pa\/queryMiniList reject
 
+^https?:\/\/appgoadsz\.189\.cn\/query\/(compoundADSpace|queryHomepageMarketingFloor) reject
+
 [MitM]
-hostname = capp.189.cn
+hostname = capp.189.cn, appgoadsz.189.cn
