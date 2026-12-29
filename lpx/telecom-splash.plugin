@@ -10,6 +10,9 @@ DOMAIN,appupdates.189.cn,REJECT
 DOMAIN-SUFFIX,bigdata-behaviordata.189.cn,REJECT
 DOMAIN,res-behaviordata-app.189.cn,REJECT
 
+DOMAIN,smartop-sdkapi.jiguang.cn,REJECT
+DOMAIN,appgo.189.cn,REJECT
+
 [Rewrite]
 ^https?:\/\/capp\.189\.cn(?::443)?\/mobile\/pa\/queryMiniList reject
 
