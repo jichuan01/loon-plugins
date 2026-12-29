@@ -10,7 +10,7 @@ DOMAIN,iadmat.nosdn.127.net,REJECT
 DOMAIN,iadmatapk.nosdn.127.net,REJECT
 
 [Rewrite]
-request if ${url} ~= /^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/ad\//i then reject
+request if ${url} ~= /^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/ad\/(loading|get)/i then reject
 request if ${url} ~= /^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/(social\/event\/bff\/ad\/resources|link\/scene\/show|sp\/flow\/popup)/i then reject
 request if ${url} ~= /^https?:\/\/music\.163\.com\/x?e?api\/delivery\/cashier\/alg\/popup/i then reject
 
