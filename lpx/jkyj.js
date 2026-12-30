@@ -2,7 +2,7 @@
 //只兼容loon
 var region = "shanxi-3/xian";
 
-const loondq = $persistentStore.read("地区");
+const loondq = (typeof $argument !== "undefined" && $argument && $argument["地区"]) || $persistentStore.read("地区");
 
 if (loondq !== undefined) {
   region = loondq;
