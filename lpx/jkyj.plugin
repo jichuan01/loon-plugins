@@ -1,6 +1,7 @@
 #!name = 实时油价信息
 #!desc = 定时监控每日油价（通知）地区可以填入省份拼音，如果有同音地区 就去下方url找对应的地区 例如http://m.qiyoujiage.com/shanxi-3/xian.shtml 就填写 shanxi-3/xian 在地区里（季川仓库版）
 #!author = @key
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/08/5f/38/085f38f4-496c-ca53-7d18-869c4a0099ee/AppIcon-0-0-1x_U007emarketing-0-6-0-sRGB-85-220.png/512x512bb.jpg
 #!homepage = https://github.com/Keywos
 #!loon_version = 3.5.3
 #!system = ios
