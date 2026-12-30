@@ -1,18 +1,25 @@
-#!name = QQ音乐 · 签到与金币领奖
-#!desc = 定时自动签到、抽奖并领取已可领的金币奖励，视频任务需在 App 里手动完成。原作者 TG@ZenMoFiShi v2.0.1，仅做 Loon 运行时适配。开启 MITM 后，在 QQ音乐 里打开一次金币签到页即可抓取登录状态。每小时整点运行一次（季川仓库版）。
-#!author = TG@ZenMoFiShi
+#!name = QQ音乐 · 签到与全部金币任务
+#!desc = 定时自动签到、抽奖、领金币并完成全部金币任务。移植自 ZenmoFeiShi/Qx 的 qqmusic.js（原作者 TG@ZenMoFiShi），仅做 Loon 运行时适配。开启 MITM 后，在 QQ音乐 里打开一次金币签到页即可抓取登录材料。每小时运行一次（季川仓库版，镜像自 Omni-2n）。
+#!author = Omni-2n（原始作者 TG@ZenMoFiShi）
 #!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9c/36/a3/9c36a3bf-36f8-beac-3ff4-eb0352093abd/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg
-#!homepage = https://github.com/ZenmoFeiShi/Qx
-#!date = 2026-12-19
+#!homepage = https://github.com/Omni-2n/loon-plugins
+#!date = 2026-12-17
 #!loon_version = 3.5.3
 #!system = ios
 
-[Script]
-# 抓登录状态（u6.y.qq.com 的 GetSignInSummary 请求）
-http-request ^https:\/\/u6\.y\.qq\.com\/cgi-bin\/musics\.fcg script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/qqmusic.js, requires-body=true, timeout=30, tag=QQ音乐-凭证抓取
+[Rule]
+# 原作者说明：tmead 走直连（走直连不影响 MITM 解密抓包）
+DOMAIN,tmead.y.qq.com,DIRECT
 
-# 每小时整点跑一次：续期 → 签到 → 抽奖 → 领取已可领奖励
+[Script]
+# ① 抓登录材料 / 缓存在线的视频完成回调（u6.y.qq.com 的 musics.fcg 请求）
+http-request ^https:\/\/u6\.y\.qq\.com\/cgi-bin\/musics\.fcg\?.*_webcgikey=(?:GetSignInSummary|TaskActDataReport).* script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/qqmusic.js, requires-body=true, timeout=30, tag=QQ音乐-凭证抓取
+
+# ② 抓广告请求模板（tmead.y.qq.com 的激励广告取牌请求）
+http-request ^https:\/\/tmead\.y\.qq\.com\/maproxy\/getInfo script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/qqmusic.js, requires-body=true, timeout=30, tag=QQ音乐-广告模板
+
+# ③ 每小时跑一次：续期 → 签到 → 抽奖 → 全部金币任务 → 查余额（脚本内互斥锁已改为 15 分钟，配合 20 分钟间隔）
 cron "0 * * * *" script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/qqmusic.js, timeout=600, tag=QQ音乐-全部任务
 
 [MITM]
-hostname = %APPEND% u6.y.qq.com
+hostname = %APPEND% u6.y.qq.com, tmead.y.qq.com
