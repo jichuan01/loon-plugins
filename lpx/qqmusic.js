@@ -169,7 +169,7 @@ function requestParts(body) {
     }
 }
 
-async function capture() {
+async function capture() { console.log('[QQMusic] 抓取触发 ' + String($request.url||'').slice(0,120));
     const url = String($request.url || '');
     if (!url.startsWith(APP + '?') || !/[?&]_webcgikey=GetSignInSummary(?:_[A-Za-z0-9_]+)?(?:&|$)/.test(url)) return;
     const cookie = cookieMap($request.headers);

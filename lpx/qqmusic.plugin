@@ -9,7 +9,7 @@
 
 [Script]
 # 抓登录状态（u6.y.qq.com 的 GetSignInSummary 请求）
-http-request ^https:\/\/u6\.y\.qq\.com\/cgi-bin\/musics\.fcg\?(?:[^&]*&)*_webcgikey=GetSignInSummary(?:_[A-Za-z0-9_]+)?(?:&|$) script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/qqmusic.js, requires-body=true, timeout=30, tag=QQ音乐-凭证抓取
+http-request ^https:\/\/u6\.y\.qq\.com\/cgi-bin\/musics\.fcg script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/qqmusic.js, requires-body=true, timeout=30, tag=QQ音乐-凭证抓取
 
 # 每小时整点跑一次：续期 → 签到 → 抽奖 → 领取已可领奖励
 cron "0 * * * *" script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/qqmusic.js, timeout=600, tag=QQ音乐-全部任务
