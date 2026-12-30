@@ -732,7 +732,7 @@ function zzcSign(payload) {
     return ("zzc" + one + bytesToBase64(bytes).replace(/[\\/+=]/g, "") + two).toLowerCase();
 }
 
-if (typeof $request !== 'undefined') {
+if (typeof $request !== 'undefined' && $request && $request.url) { // Loon 定时任务也会定义空 $request，按 url 区分抓取/定时（季川仓库版适配）
     capture().catch(() => console.log('[QQMusic] 本机登录状态未更新')).finally(() => $done({}));
 } else {
     run().catch(e => {
