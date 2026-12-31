@@ -1,0 +1,19 @@
+#!name = 途虎养车净化
+#!desc = 途虎养车营销弹窗、横幅、超级会员、推荐、搜索热词、门店与个人中心推广模块净化。原作者 怎么肥事，仅转 Loon 格式，规则与上游一致（季川仓库版）。
+#!author = 怎么肥事
+#!homepage = https://github.com/ZenmoFeiShi/Qx
+#!date = 2026-04-14
+#!loon_version = 3.5.3
+#!system = ios
+
+[Rewrite]
+^https:\/\/mkt-gateway\.tuhu\.cn\/mkt-scene-marketing-service\/api\/scene\/queryScheme reject-dict
+^https:\/\/mkt-gateway\.tuhu\.cn\/mkt-push-message-box\/banner\/cms\/getIndexBanner reject-dict
+^https:\/\/cl-gateway\.tuhu\.cn\/cl-common-api\/api\/personalCenter\/getAutoSuperConfig reject-dict
+^https:\/\/mkt-gateway\.tuhu\.cn\/mkt-cms\/circle\/recommend\/v3 reject-dict
+^https:\/\/mkt-gateway\.tuhu\.cn\/mlp-product-search-api\/search\/helper\/defaultAndHotWord reject-dict
+^https:\/\/cl-gateway\.tuhu\.cn\/cl-shop-api\/shopTab\/getModuleForC response-body-json-jq 'del(.data.bannersList) | .data.cmsList |= map(select(.bottomMargin != 12))'
+^https:\/\/cl-gateway\.tuhu\.cn\/cl-common-api\/api\/personalCenter\/getCmsModuleList response-body-json-jq '.data.cmsList |= map(select(.moduleTypeId != 90 and .moduleTypeId != 17 and .moduleTypeId != 13 and .moduleTypeId != 35 and .moduleTypeId != 10 and .moduleTypeId != 7 and .mainTitle != "保养超值卡" and .mainTitle != "特价团购" and .mainTitle != "合作加盟" and .mainTitle != "抖音团购券兑换" and .mainTitle != "集团客户" and .mainTitle != "美团兑换" and .mainTitle != "评价途虎"))'
+
+[MITM]
+hostname = %APPEND% mkt-gateway.tuhu.cn, cl-gateway.tuhu.cn

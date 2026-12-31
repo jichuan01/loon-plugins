@@ -1,0 +1,16 @@
+#!name = 卫岗牛奶签到
+#!desc = 卫岗牛奶小程序每日自动签到。原作者 TG@ZenMoFiShi v1.0.1，仅做 Loon 运行时适配。开启 MITM 后打开卫岗牛奶小程序进入我的或签到页一次抓取登录态，每天 08:12 自动签到（季川仓库版）。
+#!author = TG@ZenMoFiShi
+#!homepage = https://github.com/ZenmoFeiShi/Qx
+#!date = 2026-12-27
+#!loon_version = 3.5.3
+#!system = ios
+
+[Script]
+http-request ^https:\/\/uic\.youzan\.com\/passport\/ script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/weigang-signin.js, timeout=30, tag=卫岗牛奶-凭证抓取
+http-response ^https:\/\/uic\.youzan\.com\/passport\/general\/auth\.json script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/weigang-signin.js, requires-body=true, timeout=30, tag=卫岗牛奶-登录抓取
+http-request ^https:\/\/h5\.youzan\.com\/.*[?&](?:(?:kdt_id|kdtId)=93047526|(?:app_id|appId)=wx4aecbcde2d174feb)(?:&|$) script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/weigang-signin.js, timeout=30, tag=卫岗牛奶-店铺抓取
+cron "12 8 * * *" script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/weigang-signin.js, timeout=120, tag=卫岗牛奶签到
+
+[MITM]
+hostname = %APPEND% uic.youzan.com, h5.youzan.com

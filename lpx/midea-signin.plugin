@@ -1,0 +1,16 @@
+#!name = 美的服务签到
+#!desc = 美的服务小程序每日自动签到。原作者 TG@ZenMoFiShi v1.0.2，仅做 Loon 运行时适配。开启 MITM 后打开美的服务小程序一次抓取登录态，每天 09:10 自动签到（季川仓库版）。
+#!author = TG@ZenMoFiShi
+#!homepage = https://github.com/ZenmoFeiShi/Qx
+#!date = 2026-12-22
+#!loon_version = 3.5.3
+#!system = ios
+
+[Script]
+http-response ^https:\/\/mcsp\.midea\.com\/api\/cms_bff\/mcsp-uc-mvip-bff\/app\/login\/wx\/mini\/getLoginInfo\.do script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/midea-signin.js, requires-body=true, timeout=30, tag=美的服务-登录抓取
+http-request ^https:\/\/mcsp\.midea\.com\/api\/ script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/midea-signin.js, timeout=30, tag=美的服务-凭证抓取
+http-request ^https:\/\/mcsp-api\.midea\.com\/api\/ script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/midea-signin.js, timeout=30, tag=美的服务-凭证抓取2
+cron "10 9 * * *" script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/midea-signin.js, timeout=120, tag=美的服务签到
+
+[MITM]
+hostname = %APPEND% mcsp.midea.com, mcsp-api.midea.com

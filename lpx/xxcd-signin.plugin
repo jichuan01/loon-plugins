@@ -1,0 +1,14 @@
+#!name = 星星充电签到与任务
+#!desc = 星星充电小程序每日签到与任务。原作者 TG@ZenMoFiShi，仅做 Loon 运行时适配。开启 MITM 后打开星星充电小程序进入星积分页一次抓取登录态，每天 08:50 自动签到（季川仓库版）。
+#!author = TG@ZenMoFiShi
+#!homepage = https://github.com/ZenmoFeiShi/Qx
+#!date = 2026-12-16
+#!loon_version = 3.5.3
+#!system = ios
+
+[Script]
+http-request ^https:\/\/gateway\.(sccncdn\.com|starcharge\.com)\/apph5\/.* script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/xxcd-signin.js, timeout=30, tag=星星充电-凭证抓取
+cron "50 8 * * *" script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/xxcd-signin.js, timeout=120, tag=星星充电签到与任务
+
+[MITM]
+hostname = %APPEND% gateway.starcharge.com, gateway.sccncdn.com
