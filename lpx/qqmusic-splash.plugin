@@ -1,10 +1,26 @@
 #!name = QQ音乐去开屏广告
-#!desc = 只保留去开屏广告部分：t_splash_info 开屏信息接口 3 条重写。源自 https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partQ/QQMusic.lpx，2026-12-28 提取开屏部分，未保留首页/弹窗/搜索/我的页面等非开屏条目。需开启 MITM 并信任证书（纯规则条目除外）。
+#!desc = QQ音乐去开屏与广告接口：2027-01-02 按抓包全拦腾讯广告 SDK（tmead/ad.tencentmusic/adcdn/szmg 等）与开屏下发接口，保留老 t_splash_info 重写。注意：金币页看广告领奖励可能受影响（季川已确认全拦）。源自 fmz200 奶思版规则整理。需开启 MITM 并信任证书（纯规则条目除外）。
 #!author = 奶思（开屏部分提取：季川仓库版）
 #!homepage = https://github.com/fmz200/wool_scripts
 #!icon = https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/QQMusic.png
 #!tag = 去开屏广告
 # 上游原文：https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partQ/QQMusic.lpx
+
+[Rule]
+# 腾讯广告 SDK 全拦（2027-01-02 抓包确认：开屏走 tmead getPbCompressAd + ad.tencentmusic 配置）
+DOMAIN,tmead.y.qq.com,REJECT
+DOMAIN,tmeadbak.y.qq.com,REJECT
+DOMAIN,tmeadcomm.y.qq.com,REJECT
+DOMAIN,ad.tencentmusic.com,REJECT
+DOMAIN,adcdn.tencentmusic.com,REJECT
+DOMAIN,adcdn6.tencentmusic.com,REJECT
+DOMAIN,adstats.tencentmusic.com,REJECT
+DOMAIN,adexpo.tencentmusic.com,REJECT
+DOMAIN,adclick.tencentmusic.com,REJECT
+DOMAIN-SUFFIX,szmg.qq.com,REJECT
+DOMAIN-SUFFIX,gdt.qq.com,REJECT
+DOMAIN-SUFFIX,e.qq.com,REJECT
+URL-REGEX,^https?://c6\.y\.qq\.com/tips/fcgi-bin/fcg_get_advert,REJECT
 
 [Rewrite]
 # 开屏信息 t_splash_info（上游通用广告域名规则未保留，无法确认只服务开屏）
@@ -12,6 +28,10 @@ request if ${url} ~= /^https?:\/\/y\.gtimg\.cn\/music\/common\/upload\/t_splash_
 request if ${url} ~= /^https?:\/\/.+?\/music\/common\/upload\/t_splash_info\//i then reject(404)
 request if ${url} ~= /^https?:\/\/((25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)\.){3}(25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)\/music\/common\/upload\/t_splash_info\//i then reject(404)
 
+# 开屏广告下发接口（新版走 tmead，域名规则已拦，此为双保险）
+request if ${url} ~= /^https?:\/\/(?:tmead\.y\.qq\.com|music\.y\.qq\.com)\/maproxy\/getPbCompressAd/i then reject(404)
+
 [MitM]
-hostname = y.gtimg.cn
+hostname = y.gtimg.cn, tmead.y.qq.com, music.y.qq.com
 # 注：任意域名/IP 直连的 t_splash_info 变体不在 MITM 名单内，可能无法解密拦截
+
