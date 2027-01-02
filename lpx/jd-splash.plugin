@@ -1,14 +1,26 @@
 #!name = 京东去开屏广告
-#!desc = 只保留去开屏广告部分：functionId=start 开屏广告接口，脚本已裁剪为仅 start 分支（welcomeHome 首页配置等已去掉）。源自 https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partJ/JD.com.lpx，2026-12-28 提取开屏部分，未保留首页/弹窗/搜索/我的页面等非开屏条目。需开启 MITM 并信任证书（纯规则条目除外）。
+#!desc = 只保留去开屏广告部分：functionId=start 开屏广告接口，脚本已裁剪为仅 start 分支（welcomeHome 首页配置等已去掉）。源自 fmz200 奶思版开屏部分，2027-01-02 融入 Hey-sayiwanna JDPure 的去开屏配套（QUIC/HTTPDNS 阻断防绕过 MITM、剥离网关加密协商头、start 接口 data 清空），其余首页/弹窗/搜索/我的页面等部分未保留。需开启 MITM 并信任证书（纯规则条目除外）。
 #!author = 奶思（开屏部分提取：季川仓库版）
 #!homepage = https://github.com/fmz200/wool_scripts
 #!icon = https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/JD.com.png
 #!tag = 去开屏广告
 # 上游原文：https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partJ/JD.com.lpx
 
+[Rule]
+# 防开屏接口绕过 MITM（源自 Hey JDPure）：核心网关非 TLS 长连接、QUIC、京东 HTTPDNS
+AND,((DOMAIN,api.m.jd.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN,beta-api.m.jd.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,jd.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+DOMAIN,dns.jd.com,REJECT-NO-DROP
+DOMAIN,httpdns.jdcloud.com,REJECT-NO-DROP
+
+[Rewrite]
+# 剥离网关响应加密协商头，确保开屏接口返回明文 JSON（源自 Hey JDPure）
+^https?:\/\/(?:api\.m\.jd\.com|beta-api\.m\.jd\.com)\/ header-del j-e-c J-E-C j-e-h J-E-H available-dictionary Available-Dictionary
+
 [Script]
 # 开屏广告 functionId=start
 http-response ^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=start script-path=https://raw.githubusercontent.com/jichuan01/loon-plugins/main/lpx/jd-splash.js, requires-body=true, timeout=60, tag=京东-开屏广告
 
 [MitM]
-hostname = api.m.jd.com
+hostname = api.m.jd.com, beta-api.m.jd.com

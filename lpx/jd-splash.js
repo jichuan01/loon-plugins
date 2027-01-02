@@ -15,6 +15,10 @@ if (url.includes("functionId=start")) {
   if (obj?.showTimesDaily) {
     obj.showTimesDaily = 0;
   }
+  // Hey JDPure start 分支补充：data 数组一并清空
+  if (Array.isArray(obj?.data) && obj.data.length) {
+    obj.data = [];
+  }
 }
 
 $done({ body: JSON.stringify(obj) });
